@@ -1,250 +1,321 @@
 # Steam Game Tracker
 
-A Node.js application that tracks Steam game follower dynamics and correlates them with social media mentions (Reddit). This tool demonstrates API integration, data processing, and basic analytics capabilities.
+A Node.js application that tracks Steam game follower dynamics and correlates them with social media mentions (Reddit). This tool demonstrates API integration, data processing, and basic analytics capabilities with organized file output structure.
 
-## Features
+## 🚀 Features
 
 - 📊 **Steam Follower Tracking**: Monitor game follower counts over time
 - 🔍 **Reddit Mention Analysis**: Track game mentions in Reddit posts
 - 📈 **Data Correlation**: Compare follower growth with social media buzz
 - 📋 **Multiple Output Formats**: Console table, CSV export, HTML visualization
-- 🎮 **Configurable**: Easy to switch between different games
+- 🎮 **Multi-Game Support**: Track multiple games with configurable settings
+- 📊 **Advanced Analytics**: Moving averages, correlation analysis, outlier detection
+- ⚡ **Rate Limiting**: Intelligent API rate limiting for production use
+- 🏗️ **Clean Architecture**: Follows KISS, DRY, and SOLID principles
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 steam-game-tracker/
-├── index.js              # Main application file
-├── package.json           # Dependencies and scripts
-├── README.md             # This file
-├── .env.example          # Environment variables template
-├── test.js               # Test file with different games
-└── output/               # Generated files (CSV, HTML)
+├── 📂 output/                    # Generated files organized by game
+│   ├── cyberpunk-2077/
+│   │   ├── data_2024-01-15.csv
+│   │   ├── data_2024-01-15.json
+│   │   ├── analytics_2024-01-15.json
+│   │   └── dashboard.html
+│   ├── elden-ring/
+│   └── witcher-3/
+├── 📂 scripts/
+│   └── clean.js                  # Clean script for output files
+├── 📄 index.js                   # Basic Steam game tracker
+├── 📄 enhancedTracker.js         # Enhanced tracker with analytics
+├── 📄 baseTracker.js             # Base class for trackers (DRY principle)
+├── 📄 fileUtils.js               # File organization utilities
+├── 📄 config.js                  # Configuration management
+├── 📄 dataProcessor.js           # Data processing utilities
+├── 📄 test.js                    # Test suite
+├── 📄 setup.js                   # Project setup and configuration
+├── 📄 package.json               # Dependencies and scripts
+├── 📄 .gitignore                 # Git ignore rules
+└── 📄 README.md                  # This file
 ```
 
-## Installation
+<code_block_to_apply_changes_from>
+output/
+├── cyberpunk-2077/
+│ ├── data_2024-01-15.csv # Raw data in CSV format
+│ ├── data_2024-01-15.json # Raw data in JSON format
+│ ├── analytics_2024-01-15.json # Analytics report
+│ └── dashboard.html # Interactive visualization
+├── elden-ring/
+│ └── ... (same structure)
+└── witcher-3/
+└── ... (same structure)
 
-1. **Clone the repository**:
+````
 
-   ```bash
-   git clone https://github.com/yourusername/steam-game-tracker.git
-   cd steam-game-tracker
-   ```
+### File Types Generated
 
-2. **Install dependencies**:
+1. **CSV Files**: Raw data with headers for spreadsheet analysis
+2. **JSON Files**: Complete data with metadata for programmatic access
+3. **Analytics Files**: Processed analytics with correlations and trends
+4. **HTML Dashboards**: Interactive visualizations with Chart.js
 
-   ```bash
-   npm install
-   ```
+## 🏗️ Architecture
 
-3. **Set up environment variables** (optional):
-   ```bash
-   cp .env.example .env
-   # Edit .env with your Reddit API credentials if available
-   ```
+### Key Components
 
-## Usage
+#### Core Classes
+- **`BaseTracker`**: Common functionality for all trackers
+- **`SteamGameTracker`**: Basic Steam and Reddit tracking
+- **`EnhancedSteamGameTracker`**: Advanced analytics and multi-source data
 
-### Basic Usage
+#### Utilities
+- **`FileOrganizer`**: Handles file organization and cleanup
+- **`DataProcessor`**: Advanced data analysis and processing
+- **`Config`**: Centralized configuration management
 
-Run with default game (Cyberpunk 2077):
+#### Support Files
+- **`test.js`**: Comprehensive test suite
+- **`setup.js`**: Project initialization and configuration
+- **`scripts/clean.js`**: Output directory cleanup
+
+## 📈 Data Processing Pipeline
+
+1. **Data Collection**: Fetch data from Steam and Reddit APIs
+2. **Data Processing**: Clean, validate, and structure data
+3. **Analytics**: Calculate correlations, trends, and outliers
+4. **Output Generation**: Create CSV, JSON, and HTML files
+5. **File Organization**: Store in game-specific folders
+
+## 🔧 Development
+
+### Adding New Games
+1. Add game configuration to `config.js`
+2. Update game list in documentation
+3. Test with `npm run test:games`
+
+### Adding New Data Sources
+1. Extend `BaseTracker` class
+2. Implement data collection method
+3. Update data processing pipeline
+4. Add to configuration
+
+### Customizing Output
+1. Modify `FileOrganizer` for different file structures
+2. Update visualization templates
+3. Add new export formats
+
+## 🧪 Testing
+
+The project includes comprehensive tests:
 
 ```bash
-npm start
-```
+# Run all tests
+npm test
 
-### Configuration
+# Test specific areas
+npm run test:games          # Test game configurations
+npm run test:errors         # Test error handling
+npm run test:perf           # Performance tests
+````
 
-To track a different game, modify the configuration in `index.js`:
+### Test Coverage
 
-```javascript
-this.config = {
-  steamAppId: "1091500", // Steam App ID
-  gameName: "Cyberpunk 2077", // Game name for Reddit search
-  // ... other config options
-};
-```
+- ✅ Game configuration validation
+- ✅ API integration testing
+- ✅ Error handling scenarios
+- ✅ Performance benchmarks
+- ✅ File output validation
 
-### Finding Steam App IDs
+## 🚀 Production Deployment
 
-1. Go to the Steam store page for your game
-2. Look at the URL: `https://store.steampowered.com/app/APPID/gamename/`
-3. The number after `/app/` is the App ID
-
-**Popular Game Examples**:
-
-- Cyberpunk 2077: `1091500`
-- Elden Ring: `1245620`
-- The Witcher 3: `292030`
-- GTA V: `271590`
-- Counter-Strike 2: `730`
-
-### Output Formats
-
-The application generates three types of output:
-
-1. **Console Table**: Immediate results display
-2. **CSV File**: `game_tracker_[GameName]_[Date].csv`
-3. **HTML Visualization**: Interactive chart with Chart.js
-
-## API Integration Details
-
-### Steam API
-
-The application uses the Steam Store API:
-
-- **Endpoint**: `https://store.steampowered.com/api/appdetails`
-- **Rate Limiting**: Built-in delays and error handling
-- **Data**: Game metadata and basic statistics
-
-**Note**: Steam doesn't provide historical follower data through public APIs. In production, you would need to:
-
-- Store daily snapshots in a database
-- Use third-party services like SteamSpy
-- Implement web scraping (check terms of service)
-
-### Reddit API
-
-Uses Reddit's public JSON endpoint:
-
-- **Endpoint**: `https://www.reddit.com/search.json`
-- **Search**: Title-based game name matching
-- **Time Range**: Past month of posts
-- **Rate Limiting**: Respectful delays between requests
-
-**For Production Use**:
-
-- Register for Reddit API credentials
-- Use OAuth authentication
-- Implement proper rate limiting
-
-## Data Processing
-
-### Data Alignment
-
-The application handles data from different sources by:
-
-1. Normalizing dates to YYYY-MM-DD format
-2. Creating a unified dataset with all available dates
-3. Filling missing values with zeros
-4. Sorting chronologically
-
-### Analytics
-
-Basic analytics include:
-
-- Total mentions count
-- Average daily mentions
-- Follower growth over period
-- Data correlation visualization
-
-## Development
-
-### Running in Development Mode
-
-```bash
-npm run dev
-```
-
-### Testing Different Games
-
-Use the test file to try multiple games:
-
-```bash
-node test.js
-```
-
-### Adding New Social Media Sources
-
-To add Twitter, YouTube, or other platforms:
-
-1. Create a new method (e.g., `getTwitterMentions()`)
-2. Add API configuration
-3. Update the data combination logic
-4. Modify output formatting
-
-Example structure:
-
-```javascript
-async getTwitterMentions() {
-    // Implementation for Twitter API v2
-    // Search for tweets mentioning the game
-    // Group by date and count mentions
-}
-```
-
-## Environment Variables
-
-Create a `.env` file for API credentials:
+### Environment Variables
 
 ```env
-# Reddit API (optional - falls back to public endpoints)
-REDDIT_CLIENT_ID=your_client_id
-REDDIT_CLIENT_SECRET=your_client_secret
-
-# Twitter API (if implementing)
-TWITTER_BEARER_TOKEN=your_bearer_token
-
-# Other API keys as needed
+NODE_ENV=production
+DATABASE_URL=your_database_url
+REDIS_URL=your_redis_url
 ```
 
-## Limitations & Considerations
+### Performance Considerations
 
-### Current Limitations
+- Enable caching with `ENABLE_CACHING=true`
+- Set appropriate rate limits
+- Use production-grade database
+- Implement proper logging
 
-1. **Steam Follower Data**: No historical data from Steam API
-2. **Rate Limiting**: Basic implementation, may need enhancement for production
-3. **Data Accuracy**: Reddit search may miss some mentions
-4. **Time Range**: Limited to what APIs provide (typically 30 days)
+### Security
 
-### Production Enhancements
+- Store API keys securely
+- Use environment variables
+- Implement rate limiting
+- Validate all inputs
 
-For a production system, consider:
-
-1. **Database Storage**: PostgreSQL/MongoDB for historical data
-2. **Caching**: Redis for API response caching
-3. **Scheduling**: Cron jobs for daily data collection
-4. **Error Handling**: Comprehensive logging and alerting
-5. **API Management**: Proper rate limiting and quota management
-6. **Authentication**: Secure API key management
-
-## Sample Output
-
-```
-=== GAME TRACKING RESULTS ===
-Game: Cyberpunk 2077 (Steam App ID: 1091500)
-Data Period: 2024-01-04 to 2024-02-02
-
-┌─────────┬──────────────┬─────────────────┬─────────────────┐
-│ (index) │     Date     │ Steam Followers │ Reddit Mentions │
-├─────────┼──────────────┼─────────────────┼─────────────────┤
-│    0    │ '2024-01-04' │   '849,243'     │       12        │
-│    1    │ '2024-01-05' │   '849,756'     │       8         │
-│    2    │ '2024-01-06' │   '850,189'     │       15        │
-...
-
-=== ANALYTICS SUMMARY ===
-Total Reddit Mentions: 342
-Average Daily Mentions: 11.40
-Follower Growth: 14,532
-```
-
-## Contributing
+## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-## License
+### Development Guidelines
 
-MIT License - see LICENSE file for details.
+- Add tests for new features
+- Update documentation
+- Use consistent code formatting
 
-## Contact
+## 📝 License
 
-For questions or support, please open an issue on GitHub.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## ⚠️ Important Notes
+
+**Note**: This is a demonstration project showing data integration and processing techniques. For production use, ensure compliance with all API terms of service and implement proper error handling, logging, and security measures.
+
+### API Limitations
+
+- Steam API has rate limits and usage restrictions
+- Reddit API requires authentication for production use
+- Mock data is used when APIs are unavailable
+
+### Best Practices
+
+- Respect API rate limits
+- Implement proper error handling
+- Use environment variables for sensitive data
+- Add comprehensive logging
+- Implement data validation
+
+## 📞 Support
+
+- **Issues**: [GitHub Issues](https://github.com/Maknie/steam-game-tracker/issues)
+- **Documentation**: Check this README and inline code comments
+- **Examples**: See `test.js` for usage examples
 
 ---
 
-**Note**: This is a demonstration project showing data integration and processing techniques. For production use, ensure compliance with all API terms of service and implement proper error handling, logging, and security measures.
+**Built with ❤️ using Node.js, following KISS, DRY, and SOLID principles**
+
+## ️ Installation
+
+### Prerequisites
+
+- Node.js >= 14.0.0
+- npm or yarn
+
+### Setup
+
+```bash
+# Clone the repository
+git clone https://github.com/Maknie/steam-game-tracker.git
+cd steam-game-tracker
+
+# Install dependencies
+npm install
+
+# Set up environment variables
+npm run setup
+```
+
+## ⚙️ Configuration
+
+Create a `.env` file with your API credentials:
+
+```env
+# Reddit API (Optional - will use mock data if not provided)
+REDDIT_CLIENT_ID=your_reddit_client_id
+REDDIT_CLIENT_SECRET=your_reddit_client_secret
+
+# Steam API (Optional)
+STEAM_API_KEY=your_steam_api_key
+STEAM_RATE_LIMIT=100
+
+# Reddit API Settings
+REDDIT_RATE_LIMIT=60
+MAX_REDDIT_POSTS=100
+
+# Application Settings
+NODE_ENV=development
+DEFAULT_DAYS_HISTORY=30
+ENABLE_CACHING=true
+CACHE_TTL=3600
+```
+
+## Available Games
+
+| Game Key     | Game Name                | Steam App ID |
+| ------------ | ------------------------ | ------------ |
+| `cyberpunk`  | Cyberpunk 2077           | 1091500      |
+| `elden-ring` | Elden Ring               | 1245620      |
+| `witcher3`   | The Witcher 3: Wild Hunt | 292030       |
+| `cs2`        | Counter-Strike 2         | 730          |
+| `gtav`       | Grand Theft Auto V       | 271590       |
+| `dota2`      | Dota 2                   | 570          |
+| `pubg`       | PUBG: BATTLEGROUNDS      | 578080       |
+| `apex`       | Apex Legends             | 1172470      |
+| `terraria`   | Terraria                 | 105600       |
+| `stardew`    | Stardew Valley           | 413150       |
+
+## 📜 Available Scripts
+
+### Basic Tracking
+
+```bash
+npm start                    # Run basic tracker for Cyberpunk 2077
+npm run dev                  # Run in development mode
+```
+
+### Enhanced Tracking
+
+```bash
+npm run enhanced             # Run enhanced tracker with default game
+npm run cyberpunk           # Track Cyberpunk 2077 with enhanced features
+npm run elden-ring          # Track Elden Ring with enhanced features
+npm run witcher3            # Track The Witcher 3 with enhanced features
+npm run cs2                 # Track Counter-Strike 2 with enhanced features
+```
+
+### Testing
+
+```bash
+npm test                    # Run all tests
+npm run test:games          # Test game configurations
+npm run test:errors         # Test error handling
+npm run test:perf           # Performance tests
+```
+
+### Maintenance
+
+```bash
+npm run setup               # Initial project setup
+npm run clean               # Clean generated files from output/
+npm run lint                # Lint code (placeholder)
+```
+
+### Direct Node.js Execution
+
+```bash
+# Basic tracker
+node index.js
+
+# Enhanced tracker with specific game
+node enhancedTracker.js cyberpunk
+node enhancedTracker.js elden-ring
+node enhancedTracker.js witcher3
+node enhancedTracker.js cs2
+
+# Run tests
+node test.js
+node test.js games
+node test.js errors
+node test.js perf
+
+# Setup
+node setup.js
+```
+
+## 📋 Output Structure
+
+Generated files are organized in the following structure:
